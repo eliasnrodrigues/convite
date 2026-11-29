@@ -4,5 +4,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.convidado | escape }} · Camila e Elias</title>
 <style>body{margin:0;background:#faf5ef}iframe{display:block;position:fixed;inset:0;width:100%;height:100%;border:0}</style>
-<iframe title="Convite de casamento para {{ page.convidado | escape }}" src="/convite-camila-e-elias/?nome={{ page.convidado | url_encode }}"></iframe>
+{% if page.codigo %}<script>
+function personalizarCartao(frame) {
+  const imagens = frame.contentDocument.querySelectorAll('.rose-front');
+  for (const imagem of imagens) {
+    imagem.src = document.getElementById('arte-cartao').content.textContent.trim();
+    imagem.alt = 'Confirmação de presença. {{ page.lugares }} lugares. Código {{ page.codigo }}. Confirme até 30/11/2026.';
+  }
+}
+</script>
+<template id="arte-cartao">{{ content | strip_html | strip }}</template>{% endif %}
+<iframe {% if page.codigo %}onload="personalizarCartao(this)"{% endif %} title="Convite de casamento para {{ page.convidado | escape }}" src="/convite-camila-e-elias/?nome={{ page.convidado | url_encode }}"></iframe>
 </html>
