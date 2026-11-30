@@ -7,12 +7,15 @@
 {% if page.codigo %}<script>
 function personalizarCartao(frame) {
   const imagens = frame.contentDocument.querySelectorAll('.rose-front');
+  const arte = document.getElementById('arte-cartao').content;
+  const svg = arte.querySelector('svg');
+  const src = svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg)) : arte.textContent.trim();
   for (const imagem of imagens) {
-    imagem.src = document.getElementById('arte-cartao').content.textContent.trim();
-    imagem.alt = 'Confirmação de presença. {{ page.lugares }} lugares. Código {{ page.codigo }}. Confirme até 30/11/2026.';
+    imagem.src = src;
+    imagem.alt = 'Confirmação de presença. {{ page.lugares }} {% if page.lugares == 1 %}lugar{% else %}lugares{% endif %}. Código {{ page.codigo }}. Confirme até 30/11/2026.';
   }
 }
 </script>
-<template id="arte-cartao">{{ content | strip_html | strip }}</template>{% endif %}
+<template id="arte-cartao">{% if page.cartao_digital %}{% include cartao-digital.svg %}{% else %}{{ content | strip_html | strip }}{% endif %}</template>{% endif %}
 <iframe {% if page.codigo %}onload="personalizarCartao(this)"{% endif %} title="Convite de casamento para {{ page.convidado | escape }}" src="/convite-camila-e-elias/?v=a194b40&amp;nome={{ page.convidado | url_encode }}"></iframe>
 </html>
